@@ -3,23 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espaço Fofo ✨</title>
+    <title>Espaco Fofo</title>
     <style>
         :root {
             --bg-color: #ffeef2;
             --card-color: #ffffff;
             --primary-color: #ffb7c5;
             --text-color: #6d595c;
-            --accent-color: #ffcad4;
+            --accent-color: #ff85a1;
         }
-        
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
         body {
             background-color: var(--bg-color);
             color: var(--text-color);
@@ -28,161 +21,206 @@
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            overflow-x: hidden;
+            overflow: hidden;
             position: relative;
         }
-
         .container {
             background: var(--card-color);
             padding: 30px;
             border-radius: 30px;
             box-shadow: 0 10px 30px rgba(255, 183, 197, 0.4);
             text-align: center;
-            max-width: 400px;
+            max-width: 380px;
             width: 90%;
             z-index: 10;
             border: 4px solid #fff;
         }
-
-        h1 {
-            font-size: 24px;
-            margin-bottom: 15px;
-            color: #ff85a1;
+        h1 { font-size: 22px; margin-bottom: 15px; color: var(--accent-color); }
+        
+        /* O pet agora aparece em destaque acima da mensagem */
+        .pet-display {
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            background: #fff3f5;
+            padding: 6px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px solid var(--primary-color);
         }
 
-        .pet-container {
-            font-size: 80px;
+        .click-button {
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-color);
             margin: 20px 0;
             cursor: pointer;
-            transition: transform 0.2s, filter 0.2s;
+            transition: transform 0.2s;
             user-select: none;
             display: inline-block;
+            background: #fff3f5;
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 2px solid var(--primary-color);
         }
-
-        .pet-container:active {
-            transform: scale(0.9) rotate(-5deg);
-        }
-
+        .click-button:active { transform: scale(0.95); }
+        
         .bubble {
             background: #fff3f5;
-            padding: 15px;
+            padding: 20px;
             border-radius: 20px;
-            margin-top: 15px;
-            min-height: 60px;
+            margin-top: 10px;
+            min-height: 120px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             font-size: 16px;
-            font-weight: 60px;
             border: 2px dashed var(--primary-color);
-            position: relative;
+            line-height: 1.4;
         }
-
-        button {
+        
+        button.action-btn {
             background-color: var(--primary-color);
             color: white;
             border: none;
             padding: 12px 25px;
-            font-size: 16px;
+            font-size: 14px;
             font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
             border-radius: 20px;
             cursor: pointer;
             margin-top: 20px;
-            transition: background 0.3s, transform 0.1s;
             box-shadow: 0 5px 15px rgba(255, 133, 161, 0.3);
+            transition: background 0.2s;
         }
-
-        button:hover {
-            background-color: #ff9ebb;
-        }
-
-        button:active {
-            transform: scale(0.95);
-        }
-
-        .heart {
+        button.action-btn:hover { background-color: var(--accent-color); }
+        button.action-btn:active { transform: scale(0.95); }
+        
+        .sparkle {
             position: absolute;
-            font-size: 24px;
-            color: #ff85a1;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-color);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
             pointer-events: none;
-            animation: floatUp 1.5s ease-out forwards;
+            animation: floatUp 1.2s ease-out forwards;
             z-index: 5;
         }
-
         @keyframes floatUp {
-            0% {
-                transform: translateY(0) scale(1);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-100px) scale(1.4);
-                opacity: 0;
-            }
+            0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) scale(1.5) rotate(180deg); opacity: 0; }
         }
     </style>
 </head>
 <body>
-
     <div class="container">
-        <h1>Clique no pet para ganhar carinho! 💕</h1>
+        <h1>Gerador de Carinho Humano</h1>
+        <div class="click-button" onclick="generateCuteMoment(event)">Clique Aqui</div>
         
-        <div class="pet-container" id="pet" onclick="giveLove(event)">🐱</div>
+        <div class="bubble">
+            <div class="pet-display" id="pet-name">Seu Amigo Virtual</div>
+            <div id="message">Ola! Clique no botao acima para ver qual pet trouxe uma mensagem para voce hoje.</div>
+        </div>
         
-        <div class="bubble" id="message">Olá! Clique em mim para ver uma mensagem fofa! ✨</div>
-        
-        <button onclick="changePet()">Mudar de Pet 🌟</button>
+        <button class="action-btn" onclick="clearScreen()">Limpar Tela</button>
     </div>
 
     <script>
-        const pets = ['🐱', '🐰', '🐻', '🐹', '🦊', '🐶', '🐼'];
-        let currentPetIndex = 0;
-
-        const messages = [
-            "Você é a melhor amiga do mundo inteiro! 💖",
-            "Espero que seu dia seja tão incrível quanto você! ✨",
-            "Lembre-se: você consegue fazer qualquer coisa! 💪🌸",
-            "Um abraço virtual bem apertado para você! 🫂",
-            "Você irradia luz e fofura por onde passa! 🌟",
-            "Se o mundo sumisse, eu ainda teria sorte por ter você! 🌍💞",
-            "Comer um docinho hoje faria bem, hein? 🍰",
-            "Sorria! Seu sorriso muda o dia de qualquer um! 🥰"
+        // Lista de pets em formato de palavra descritiva
+        const pets = [
+            "Um gatinho manhoso diz:",
+            "Um coelhinho saltitante avisa:",
+            "Um ursinho fofinho lembra:",
+            "Um cachorrinho alegre avisa:",
+            "Um panda preguiçoso diz:",
+            "Uma raposinha curiosa lembra:",
+            "Um hamster bochechudo diz:"
         ];
 
-        function giveLove(event) {
-            // Mudar mensagem
-            const messageElement = document.getElementById('message');
-            const randomIndex = Math.floor(Math.random() * messages.length);
-            messageElement.innerText = messages[randomIndex];
+        // Bancos de palavras para as frases humanizadas
+        const introducoes = [
+            "passando para lembrar que",
+            "ei, voce sabia que",
+            "so queria te dizer que",
+            "dica do dia:",
+            "apenas um lembrete sincero:",
+            "sabe de uma coisa?",
+            "olha só,"
+        ];
 
-            // Criar efeito de coração
-            for (let i = 0; i < 3; i++) {
-                createHeart(event.clientX, event.clientY);
+        const sujeitos = [
+            "sua energia",
+            "o seu sorriso",
+            "a sua presenca",
+            "o seu jeito de ver o mundo",
+            "a sua amizade",
+            "o seu coracao"
+        ];
+
+        const qualidades = [
+            "eh algo completamente unico",
+            "tem o poder de melhorar o dia de qualquer um",
+            "faz uma diferenca enorme por aqui",
+            "eh incrivelmente acolhedor",
+            "traz uma paz leve e gostosa",
+            "eh simplesmente inspirador"
+        ];
+
+        const conclusoes = [
+            "Entao nao se esqueca do quanto voce eh especial.",
+            "O mundo fica muito mais bonito com voce por perto.",
+            "Espero que consiga sentir esse abraco virtual dai.",
+            "Continue brilhando exatamente do seu jeitinho.",
+            "Obrigado por ser essa pessoa tao maravilhosa.",
+            "Voce eh incrivel, nunca duvide disso."
+        ];
+
+        function generateCuteMoment(event) {
+            // Sorteia o pet em palavra
+            const randomPet = pets[Math.floor(Math.random() * pets.length)];
+            
+            // Sorteia a estrutura da frase fofa
+            const intro = introducoes[Math.floor(Math.random() * introducoes.length)];
+            const suj = sujeitos[Math.floor(Math.random() * sujeitos.length)];
+            const qual = qualidades[Math.floor(Math.random() * qualidades.length)];
+            const concl = conclusoes[Math.floor(Math.random() * conclusoes.length)];
+
+            // Junta a frase fluida
+            const fraseCompleta = `${intro} ${suj} ${qual}. ${concl}`;
+            
+            // Atualiza os textos na tela
+            document.getElementById('pet-name').innerText = randomPet;
+            document.getElementById('message').innerText = fraseCompleta;
+            
+            // Efeito visual dos brilhos abstratos
+            for(let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const offsetLeft = (Math.random() * 30) - 15;
+                    const offsetTop = (Math.random() * 30) - 15;
+                    createSparkle(event.clientX + offsetLeft, event.clientY + offsetTop);
+                }, i * 100);
             }
         }
 
-        function changePet() {
-            currentPetIndex = (currentPetIndex + 1) % pets.length;
-            document.getElementById('pet').innerText = pets[currentPetIndex];
-            document.getElementById('message').innerText = "Novo amigo na área! Me dê um clique! 💖";
+        function clearScreen() {
+            document.getElementById('pet-name').innerText = "Tela Limpa";
+            document.getElementById('message').innerText = "Clique no botao de cima quando quiser outro carinho.";
         }
 
-        function createHeart(x, y) {
-            const heart = document.createElement('div');
-            heart.classList.add('heart');
-            heart.innerText = '💖';
-            
-            // Posição ligeiramente aleatória ao redor do clique
-            const offsetX = (Math.random() - 0.5) * 40;
-            const offsetY = (Math.random() - 0.5) * 40;
-            
-            heart.style.left = (x + offsetX) + 'px';
-            heart.style.top = (y + offsetY) + 'px';
-            
-            document.body.appendChild(heart);
-            
-            setTimeout(() => {
-                heart.remove();
-            }, 1500);
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.left = (x - 6) + 'px';
+            sparkle.style.top = (y - 6) + 'px';
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1200);
         }
     </script>
 </body>
